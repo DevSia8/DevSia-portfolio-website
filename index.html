@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سیاوش امیری | Siavash Amiri</title>
+<meta name="description" content="Siavash Amiri, frontend developer">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#top" data-i18n="brand">سیاوش امیری</a>
+  <nav class="nav" id="nav">
+    <a href="#projects" data-i18n="nav_projects">پروژه‌ها</a>
+    <a href="#about" data-i18n="nav_about">درباره من</a>
+    <a href="#contact" data-i18n="nav_contact">تماس</a>
+  </nav>
+  <div class="tools">
+    <button id="langBtn" type="button" aria-label="Language">EN</button>
+    <button id="themeBtn" type="button" aria-label="Theme">◐</button>
+    <button id="menuBtn" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="role" data-i18n="role">برنامه‌نویس فرانت‌اند</p>
+    <h1 data-i18n="name">سیاوش امیری</h1>
+    <p class="lead" data-i18n="lead">رابط‌های سریع و ساده می‌سازم، با HTML، CSS و جاوااسکریپت خالص.</p>
+    <div class="actions">
+      <a class="btn primary" href="#projects" data-i18n="cta_projects">مشاهده‌ی پروژه‌ها</a>
+      <a class="btn" href="#contact" data-i18n="cta_contact">تماس با من</a>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2 data-i18n="projects_title">پروژه‌ها</h2>
+    <div class="grid">
+      <!-- هر کارت را کپی کنید و محتوایش را عوض کنید -->
+      <article class="card">
+        <img src="images/project1.jpg" alt="" loading="lazy">
+        <h3 data-i18n="p1_title">عنوان پروژه‌ی اول</h3>
+        <p data-i18n="p1_desc">دو خط توضیح درباره‌ی پروژه و کاری که برایش انجام دادید.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="links"><a href="#" data-i18n="demo">دمو</a><a href="#" data-i18n="code">کد</a></div>
+      </article>
+      <article class="card">
+        <img src="images/project2.jpg" alt="" loading="lazy">
+        <h3 data-i18n="p2_title">عنوان پروژه‌ی دوم</h3>
+        <p data-i18n="p2_desc">دو خط توضیح درباره‌ی پروژه و کاری که برایش انجام دادید.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="links"><a href="#" data-i18n="demo">دمو</a><a href="#" data-i18n="code">کد</a></div>
+      </article>
+      <article class="card">
+        <img src="images/project3.jpg" alt="" loading="lazy">
+        <h3 data-i18n="p3_title">عنوان پروژه‌ی سوم</h3>
+        <p data-i18n="p3_desc">دو خط توضیح درباره‌ی پروژه و کاری که برایش انجام دادید.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <div class="links"><a href="#" data-i18n="demo">دمو</a><a href="#" data-i18n="code">کد</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section about">
+    <h2 data-i18n="about_title">درباره من</h2>
+    <div class="about-body">
+      <p data-i18n="about_p">من سیاوش هستم، برنامه‌نویس فرانت‌اند. به کدهای ساده، سریع و قابل‌نگهداری علاقه دارم و ترجیح می‌دهم تا جای ممکن بدون فریم‌ورک و وابستگی اضافه کار کنم.</p>
+      <ul class="skills">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Responsive Design</li><li>Accessibility</li><li>Git</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 data-i18n="contact_title">تماس</h2>
+    <ul class="contact">
+      <li><span data-i18n="email">ایمیل</span><a href="mailto:you@example.com" dir="ltr">you@example.com</a></li>
+      <li><span>GitHub</span><a href="https://github.com/" dir="ltr">github.com/username</a></li>
+      <li><span data-i18n="telegram">تلگرام</span><a href="https://t.me/" dir="ltr">@username</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="footer">
+  <p data-i18n="footer">© ۱۴۰۵ سیاوش امیری</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
