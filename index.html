@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="fa" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,6 +10,8 @@
 <body>
 <div class="cur" aria-hidden="true"></div><div class="ring" aria-hidden="true"></div>
 
+<div class="bar"></div><div class="spot"></div>
+<div class="deco" aria-hidden="true"><span class="d8 o" data-d="0.15" style="top:4%;inset-inline-end:-4rem;--s:22rem;--t:11s;--r:8deg"><b>8</b></span><span class="d8 f" data-d="0.27" style="top:18%;inset-inline-start:-2rem;--s:7rem;--t:7s;--r:-8deg"><b>8</b></span><span class="d8 f" data-d="0.39" style="top:30%;inset-inline-end:8%;--s:3rem;--t:9s;--r:8deg"><b>8</b></span><span class="d8 o" data-d="0.51" style="top:44%;inset-inline-start:6%;--s:4.5rem;--t:10s;--r:-8deg"><b>8</b></span><span class="d8 o" data-d="0.63" style="top:52%;inset-inline-end:-5rem;--s:18rem;--t:12s;--r:8deg"><b>8</b></span><span class="d8 o" data-d="0.15" style="top:64%;inset-inline-start:-4rem;--s:16rem;--t:8s;--r:-8deg"><b>8</b></span><span class="d8 f" data-d="0.27" style="top:72%;inset-inline-end:12%;--s:2.2rem;--t:9s;--r:8deg"><b>8</b></span><span class="d8 f" data-d="0.39" style="top:80%;inset-inline-start:14%;--s:5rem;--t:11s;--r:-8deg"><b>8</b></span><span class="d8 o" data-d="0.51" style="top:90%;inset-inline-end:4%;--s:9rem;--t:10s;--r:8deg"><b>8</b></span><span class="d8 f" data-d="0.63" style="top:96%;inset-inline-start:40%;--s:2rem;--t:8s;--r:-8deg"><b>8</b></span><span class="d8 o" data-d="0.15" style="top:24%;inset-inline-end:38%;--s:2rem;--t:9s;--r:8deg"><b>8</b></span><span class="d8 f" data-d="0.27" style="top:58%;inset-inline-start:45%;--s:1.6rem;--t:7s;--r:-8deg"><b>8</b></span><span class="d8 f" data-d="0.39" style="top:12%;inset-inline-start:3%;--s:2.6rem;--t:10s;--r:8deg"><b>8</b></span></div>
 <header class="header">
   <a class="brand" href="#top"><span class="eight" lang="en">8</span><span data-i18n="brand"></span></a>
   <nav class="nav" id="nav">
@@ -26,39 +28,35 @@
 
 <main id="top">
   <section class="hero">
+    <div class="arc" aria-hidden="true"></div><div class="arc arc2" aria-hidden="true"></div>
     <div class="hero-text">
-      <p class="role hl" data-i18n="role"></p>
-      <h1 class="hl" data-i18n="name"></h1>
-      <p class="lead hl" data-i18n="lead"></p>
-      <div class="actions hl">
+      <p class="role hl" style="--i:0"><span class="dot"></span><span data-i18n="role"></span></p>
+      <h1 data-split data-i18n="name"></h1>
+      <p class="lead hl" style="--i:3" data-i18n="lead"></p>
+      <div class="actions hl" style="--i:4">
         <a class="btn primary" href="#projects" data-mag data-i18n="cta_p"></a>
         <a class="btn" id="cv" href="files/resume-fa.pdf" download data-mag data-i18n="cta_cv"></a>
       </div>
     </div>
-    <div class="hero-eight" aria-hidden="true"><span class="eight big" lang="en">8</span></div>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="track" id="track">
-    <span>Siavash Amiri</span><i class="eight" lang="en">8</i><span>سیاوش امیری</span><i class="eight" lang="en">8</i>
-    <span>Frontend Developer</span><i class="eight" lang="en">8</i><span>برنامه‌نویس فرانت‌اند</span><i class="eight" lang="en">8</i>
-  </div></div>
-
+  
   <section id="projects" class="section">
-    <h2 data-anim><span class="eight mark" lang="en">8</span><span data-i18n="pt"></span></h2>
+    <h2 data-r><span data-split data-i18n="pt"></span></h2>
     <div class="grid">
-      <article class="card" data-anim>
+      <article class="card" data-r>
         <div class="shot"><div class="inner"><img src="images/project1.jpg" alt="" loading="lazy" onerror="this.remove()"></div></div>
         <h3 data-i18n="p1t"></h3><p data-i18n="pd"></p>
         <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
         <div class="links"><a href="#" data-i18n="demo"></a><a href="https://github.com/DevSia" data-i18n="code"></a></div>
       </article>
-      <article class="card" data-anim>
+      <article class="card" data-r>
         <div class="shot"><div class="inner"><img src="images/project2.jpg" alt="" loading="lazy" onerror="this.remove()"></div></div>
         <h3 data-i18n="p2t"></h3><p data-i18n="pd"></p>
         <ul class="tags"><li>HTML</li><li>Tailwind</li><li>JavaScript</li></ul>
         <div class="links"><a href="#" data-i18n="demo"></a><a href="https://github.com/DevSia" data-i18n="code"></a></div>
       </article>
-      <article class="card" data-anim>
+      <article class="card" data-r>
         <div class="shot"><div class="inner"><img src="images/project3.jpg" alt="" loading="lazy" onerror="this.remove()"></div></div>
         <h3 data-i18n="p3t"></h3><p data-i18n="pd"></p>
         <ul class="tags"><li>HTML</li><li>CSS</li><li>Vue.js</li></ul>
@@ -68,39 +66,39 @@
   </section>
 
   <section id="about" class="section">
-    <h2 data-anim><span class="eight mark" lang="en">8</span><span data-i18n="at"></span></h2>
+    <h2 data-r><span data-split data-i18n="at"></span></h2>
     <div class="about">
       <div>
-        <p data-anim data-i18n="a1"></p>
-        <p data-anim data-i18n="a2"></p>
+        <p data-r data-i18n="a1"></p>
+        <p data-r data-i18n="a2"></p>
       </div>
       <div>
-        <h3 data-anim data-i18n="st"></h3>
+        <h3 data-r data-i18n="st"></h3>
         <ul class="skills">
-          <li data-anim>HTML</li><li data-anim>CSS</li><li data-anim>Tailwind CSS</li><li data-anim>JavaScript</li>
-          <li data-anim class="learn">Vue.js <small data-i18n="learn"></small></li>
+          <li data-r>HTML</li><li data-r>CSS</li><li data-r>Tailwind CSS</li><li data-r>JavaScript</li>
+          <li data-r class="learn">Vue.js <small data-i18n="learn"></small></li>
         </ul>
-        <h3 data-anim data-i18n="wt"></h3>
+        <h3 data-r data-i18n="wt"></h3>
         <ul class="how">
-          <li data-anim data-i18n="w1"></li><li data-anim data-i18n="w2"></li><li data-anim data-i18n="w3"></li>
+          <li data-r data-i18n="w1"></li><li data-r data-i18n="w2"></li><li data-r data-i18n="w3"></li>
         </ul>
       </div>
     </div>
   </section>
 
   <section id="contact" class="section">
-    <h2 data-anim><span class="eight mark" lang="en">8</span><span data-i18n="ct"></span></h2>
+    <h2 data-r><span data-split data-i18n="ct"></span></h2>
     <div class="contact">
       <div>
-        <p data-anim data-i18n="cl"></p>
+        <p data-r data-i18n="cl"></p>
         <ul class="clinks">
-          <li data-anim><span data-i18n="mail"></span><a href="mailto:devsia@example.com" dir="ltr">devsia@example.com</a></li>
-          <li data-anim><span>GitHub</span><a href="https://github.com/DevSia" dir="ltr">github.com/DevSia</a></li>
-          <li data-anim><span>Telegram</span><a href="https://t.me/DevSia" dir="ltr">@DevSia</a></li>
-          <li data-anim><span>LinkedIn</span><a href="https://www.linkedin.com/in/DevSia" dir="ltr">in/DevSia</a></li>
+          <li data-r><span data-i18n="mail"></span><a href="mailto:devsia@example.com" dir="ltr">devsia@example.com</a></li>
+          <li data-r><span>GitHub</span><a href="https://github.com/DevSia" dir="ltr">github.com/DevSia</a></li>
+          <li data-r><span>Telegram</span><a href="https://t.me/DevSia" dir="ltr">@DevSia</a></li>
+          <li data-r><span>LinkedIn</span><a href="https://www.linkedin.com/in/DevSia" dir="ltr">in/DevSia</a></li>
         </ul>
       </div>
-      <form id="form" data-anim novalidate>
+      <form id="form" data-r novalidate>
         <input type="checkbox" name="botcheck" hidden>
         <label><span data-i18n="f_name"></span><input name="name" required autocomplete="name"></label>
         <label><span data-i18n="f_mail"></span><input name="email" type="email" required dir="ltr" autocomplete="email"></label>
@@ -113,8 +111,6 @@
 </main>
 
 <footer class="footer"><p data-i18n="foot"></p></footer>
-<script src="libs/gsap.min.js"></script>
-<script src="libs/ScrollTrigger.min.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

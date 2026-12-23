@@ -61,6 +61,7 @@
     $("#langBtn").textContent = l === "fa" ? "EN" : "فا";
     $("#cv").setAttribute("href", "files/resume-" + l + ".pdf");
     document.title = "Siavash Amiri | سیاوش امیری";
+    split();
     if (manual) save("lang", l);
   }
 
@@ -80,8 +81,7 @@
 
   $("#langBtn").addEventListener("click", function () { setLang(lang === "fa" ? "en" : "fa", true); });
   $("#themeBtn").addEventListener("click", function () {
-    var dark = R.getAttribute("data-theme") === "dark" ||
-      (!R.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var dark = R.getAttribute("data-theme") === "dark";
     var t = dark ? "light" : "dark";
     R.setAttribute("data-theme", t); save("theme", t);
   });
@@ -91,7 +91,6 @@
   mb.addEventListener("click", function () { mb.setAttribute("aria-expanded", nav.classList.toggle("open")); });
   nav.addEventListener("click", function () { nav.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); });
 
-  var track = $("#track"); track.innerHTML += track.innerHTML;
 
   // پیش‌نمایش پروژه: مقدار جابه‌جایی هنگام هاور
   function shifts() {
@@ -121,56 +120,79 @@
       .catch(fallback);
   });
 
-  // انیمیشن‌ها
-  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var g = window.gsap;
-  if (!g || calm) return;
-  if (window.ScrollTrigger) g.registerPlugin(ScrollTrigger);
-
-  var tl = g.timeline({ defaults: { ease: "power3.out" } });
-  tl.from(".hero .hl", { y: 50, opacity: 0, duration: 0.9, stagger: 0.14 })
-    .from(".big", { scale: 0.5, rotation: -120, opacity: 0, duration: 1.4, ease: "elastic.out(1,.6)" }, 0.1);
-
-  if (window.ScrollTrigger) {
-    g.set("[data-anim]", { opacity: 0, y: 40 });
-    ScrollTrigger.batch("[data-anim]", {
-      start: "top 90%", once: true,
-      onEnter: function (b) { g.to(b, { opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power3.out", overwrite: true }); }
+  // تقسیم تیترها به کلمه برای انیمیشن
+  function split() {
+    $$("[data-split]").forEach(function (el) {
+      el.innerHTML = el.textContent.trim().split(/\s+/).map(function (w, i) {
+        return '<span class="w"><span style="--i:' + i + '">' + w + "</span></span>";
+      }).join(" ");
     });
-    $$(".mark").forEach(function (m) {
-      g.to(m, { rotation: 360, ease: "none", scrollTrigger: { trigger: m, scrub: 1, start: "top bottom", end: "bottom top" } });
-    });
-    g.to(".big", { y: 120, rotation: 25, ease: "none", scrollTrigger: { trigger: ".hero", scrub: 1, start: "top top", end: "bottom top" } });
-    g.to(track, { x: -60, ease: "none", scrollTrigger: { trigger: ".marquee", scrub: 1 } });
   }
+  split();
 
-  // حرکت موس
-  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
-    R.classList.add("has-cursor");
-    var cx = g.quickTo(".cur", "x", { duration: 0.1 }), cy = g.quickTo(".cur", "y", { duration: 0.1 });
-    var rx = g.quickTo(".ring", "x", { duration: 0.45 }), ry = g.quickTo(".ring", "y", { duration: 0.45 });
-    var big = g.quickTo(".big", "rotationY", { duration: 1 }), bx = g.quickTo(".big", "rotationX", { duration: 1 });
-    addEventListener("mousemove", function (e) {
-      cx(e.clientX); cy(e.clientY); rx(e.clientX); ry(e.clientY);
-      big((e.clientX / innerWidth - 0.5) * 50); bx(-(e.clientY / innerHeight - 0.5) * 50);
+  // انیمیشن‌ها (جاوااسکریپت خالص، بدون کتابخانه)
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  R.classList.add("js");
+  $$(".hl").forEach(function (el, i) { if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", i); });
+  addEventListener("load", function () { setTimeout(function () { R.classList.add("ready"); }, 80); });
+  setTimeout(function () { R.classList.add("ready"); }, 1500);
+
+  var io = new IntersectionObserver(function (es) {
+    var k = 0;
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var t = e.target; t.style.setProperty("--i", k++); t.classList.add("in"); io.unobserve(t);
+      if (t.hasAttribute("data-r")) setTimeout(function () { t.removeAttribute("data-r"); }, 2200);
     });
+  }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
+  $$("[data-r], .section [data-split]").forEach(function (el) { io.observe(el); });
+
+  var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+  var tx = innerWidth / 2, ty = innerHeight / 3, cx = tx, cy = ty, rx = tx, ry = ty;
+  var cur = $(".cur"), ring = $(".ring"), bar = $(".bar"), arcs = $$(".arc"), deco = $$(".d8"), ht = $(".hero-text");
+  if (fine) {
+    R.classList.add("has-cursor");
+    addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; });
     document.addEventListener("mouseover", function (e) {
-      $(".ring").classList.toggle("big", !!e.target.closest("a,button,.card,input,textarea"));
+      ring.classList.toggle("big", !!e.target.closest("a,button,.card,input,textarea,li"));
     });
     $$("[data-mag]").forEach(function (el) {
       el.addEventListener("mousemove", function (e) {
         var r = el.getBoundingClientRect();
-        g.to(el, { x: (e.clientX - r.left - r.width / 2) * 0.3, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.3 });
+        el.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * 0.3 + "px," + (e.clientY - r.top - r.height / 2) * 0.3 + "px)";
       });
-      el.addEventListener("mouseleave", function () { g.to(el, { x: 0, y: 0, duration: 0.8, ease: "elastic.out(1,.4)" }); });
+      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
     });
     $$(".card").forEach(function (c) {
       c.addEventListener("mousemove", function (e) {
-        var r = c.getBoundingClientRect();
-        g.to(c, { rotationY: ((e.clientX - r.left) / r.width - 0.5) * 8, rotationX: -((e.clientY - r.top) / r.height - 0.5) * 8,
-          transformPerspective: 800, duration: 0.4 });
+        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%");
+        c.style.transform = "perspective(800px) rotateX(" + -(y - 0.5) * 9 + "deg) rotateY(" + (x - 0.5) * 9 + "deg) translateY(-4px)";
       });
-      c.addEventListener("mouseleave", function () { g.to(c, { rotationX: 0, rotationY: 0, duration: 0.7 }); });
+      c.addEventListener("mouseleave", function () { c.style.transform = ""; });
     });
   }
+
+  function loop() {
+    cx += (tx - cx) * 0.14; cy += (ty - cy) * 0.14;
+    rx += (tx - rx) * 0.2; ry += (ty - ry) * 0.2;
+    var nx = (cx / innerWidth - 0.5) * 2, ny = (cy / innerHeight - 0.5) * 2, sy = scrollY;
+    var max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = "scaleX(" + (max > 0 ? sy / max : 0) + ")";
+    if (fine) {
+      R.style.setProperty("--mx", cx + "px"); R.style.setProperty("--my", cy + "px");
+      cur.style.transform = "translate(" + tx + "px," + ty + "px)";
+      ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+    }
+    deco.forEach(function (d) {
+      var k = parseFloat(d.getAttribute("data-d"));
+      d.style.transform = "translate3d(" + nx * k * 70 + "px," + (ny * k * 70 - sy * k * 0.35) + "px,0) rotate(" + nx * k * 18 + "deg)";
+    });
+    arcs.forEach(function (a, i) {
+      a.style.transform = "translate3d(" + -nx * (18 + i * 10) + "px," + (-ny * (12 + i * 8) + sy * 0.18) + "px,0)";
+    });
+    if (ht) { ht.style.transform = "translateY(" + sy * 0.22 + "px)"; ht.style.opacity = Math.max(0, 1 - sy / 650); }
+    requestAnimationFrame(loop);
+  }
+  loop();
 })();
