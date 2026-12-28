@@ -149,19 +149,12 @@
 
   var fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
   var tx = innerWidth / 2, ty = innerHeight / 3, cx = tx, cy = ty, rx = tx, ry = ty;
-  var cur = $(".cur"), ring = $(".ring"), bar = $(".bar"), arcs = $$(".arc"), deco = $$(".d8"), ht = $(".hero-text");
+  var cur = $(".cur"), ring = $(".ring"), bar = $(".bar"), pb = $(".pblur"), arcs = $$(".arc"), deco = $$(".d8"), ht = $(".hero-text");
   if (fine) {
     R.classList.add("has-cursor");
     addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; });
     document.addEventListener("mouseover", function (e) {
       ring.classList.toggle("big", !!e.target.closest("a,button,.card,input,textarea,li"));
-    });
-    $$("[data-mag]").forEach(function (el) {
-      el.addEventListener("mousemove", function (e) {
-        var r = el.getBoundingClientRect();
-        el.style.transform = "translate(" + (e.clientX - r.left - r.width / 2) * 0.3 + "px," + (e.clientY - r.top - r.height / 2) * 0.3 + "px)";
-      });
-      el.addEventListener("mouseleave", function () { el.style.transform = ""; });
     });
     $$(".card").forEach(function (c) {
       c.addEventListener("mousemove", function (e) {
@@ -179,6 +172,7 @@
     var nx = (cx / innerWidth - 0.5) * 2, ny = (cy / innerHeight - 0.5) * 2, sy = scrollY;
     var max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = "scaleX(" + (max > 0 ? sy / max : 0) + ")";
+    pb.style.opacity = Math.max(0, Math.min(1, (max - sy) / 140));
     if (fine) {
       R.style.setProperty("--mx", cx + "px"); R.style.setProperty("--my", cy + "px");
       cur.style.transform = "translate(" + tx + "px," + ty + "px)";
