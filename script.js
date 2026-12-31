@@ -5,8 +5,9 @@
   function save(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
-  var KEY = "YOUR_WEB3FORMS_ACCESS_KEY"; // کلید Web3Forms را اینجا بگذارید
-  var TO = "devsia@example.com";
+  var D = window.SITE || {}, S = D.settings || {};
+  var KEY = S.formKey || "YOUR_WEB3FORMS_ACCESS_KEY";
+  var TO = S.email || "devsia@example.com";
 
   var T = {
     fa: {
@@ -58,14 +59,40 @@
     lang = l;
     R.lang = l; R.dir = l === "fa" ? "rtl" : "ltr";
     $$("[data-i18n]").forEach(function (el) { el.textContent = T[l][el.getAttribute("data-i18n")] || ""; });
+    $$("[data-fa]").forEach(function (el) { el.textContent = el.getAttribute("data-" + l) || ""; });
     $("#langBtn").textContent = l === "fa" ? "EN" : "فا";
-    $("#cv").setAttribute("href", "files/resume-" + l + ".pdf");
+    $("#cv").setAttribute("href", (S.resume && S.resume[l]) || "files/resume-" + l + ".pdf");
     document.title = "Siavash Amiri | سیاوش امیری";
     split();
     if (manual) save("lang", l);
   }
 
   // زبان پیش‌فرض: انتخاب ذخیره‌شده، وگرنه زبان مرورگر، وگرنه کشور بر اساس IP
+  // رندر پروژه‌ها و لینک‌های تماس از data/content.js (با پنل مدیریت ویرایش می‌شود)
+  function mk(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function bi(e, o) { o = o || {}; e.setAttribute("data-fa", o.fa || ""); e.setAttribute("data-en", o.en || o.fa || ""); return e; }
+  function safe(u) { return /^(https?:\/\/|mailto:|tel:|\/|#)/i.test(u || "") ? u : ""; }
+  function ext(a, u) { a.href = u; if (/^https?:/i.test(u)) { a.target = "_blank"; a.rel = "noopener"; } }
+  (D.projects || []).forEach(function (p) {
+    var c = mk("article", "card"); c.setAttribute("data-r", "");
+    var sh = mk("div", "shot"), inn = mk("div", "inner");
+    if (/^(uploads|images)\//.test(p.image || "")) { var im = mk("img"); im.src = p.image; im.alt = (p.title && p.title.en) || ""; im.loading = "lazy"; inn.appendChild(im); }
+    sh.appendChild(inn); c.appendChild(sh);
+    c.appendChild(bi(mk("h3", p.big ? "big" : ""), p.title)); c.appendChild(bi(mk("p"), p.desc));
+    var tg = mk("ul", "tags"); (p.tags || []).forEach(function (x) { tg.appendChild(mk("li", "", x)); }); c.appendChild(tg);
+    var lk = mk("div", "links");
+    [["demo", T.fa.demo, T.en.demo], ["code", T.fa.code, T.en.code]].forEach(function (k) {
+      var u = safe(p[k[0]]); if (!u) return;
+      var a = bi(mk("a"), { fa: k[1], en: k[2] }); ext(a, u); lk.appendChild(a);
+    });
+    c.appendChild(lk); $("#grid").appendChild(c);
+  });
+  (D.contacts || []).forEach(function (c) {
+    var li = mk("li"); li.setAttribute("data-r", ""); li.appendChild(bi(mk("span"), c.label));
+    var a = mk("a", "", c.text); a.dir = "ltr"; var u = safe(c.url); if (u) ext(a, u);
+    li.appendChild(a); $("#clinks").appendChild(li);
+  });
+
   var saved = load("lang");
   setLang(saved || ((navigator.language || "").toLowerCase().indexOf("fa") === 0 ? "fa" : "en"));
   if (!saved) {

@@ -1,6 +1,5 @@
-فایل‌هایی که باید خودتان اضافه کنید:
-fonts/  BricolageGrotesque-VF.woff2 (فقط برای عدد 8)، Caveat-VF.woff2 (جایگزین انگلیسی دستنویس، اختیاری)
-images/ project2.jpg, project3.jpg  (اسکرین‌شات بلند از کل صفحه‌ی پروژه)
-files/  resume-fa.pdf, resume-en.pdf
-script.js: مقدار KEY (کلید Web3Forms) و TO (ایمیل) را عوض کنید.
-فونت‌های دانا (fonts/dana) و میخک (fonts/mikhak) داخل پروژه هستند.
+۱) کل محتوای این پوشه را در public_html (یا پوشه‌ی سایت) آپلود کنید.
+۲) بلافاصله آدرس  yoursite/admin/  را باز کنید و رمز عبور بسازید.
+۳) از همان‌جا پروژه‌ها، عکس‌ها، لینک‌ها و رزومه را ویرایش و «ذخیره‌ی تغییرات» را بزنید.
+فراموشی رمز: فایل admin/private/config.php را از File Manager حذف کنید و دوباره رمز بسازید.
+پوشه‌های data و uploads و files باید قابل نوشتن باشند (دسترسی 755).

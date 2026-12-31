@@ -47,26 +47,7 @@
   
   <section id="projects" class="section">
     <h2 data-r><span data-split data-i18n="pt"></span></h2>
-    <div class="grid">
-      <article class="card" data-r>
-        <div class="shot"><div class="inner"><img src="images/domaino.jpg" alt="Domaino" loading="lazy" onerror="this.remove()"></div></div>
-        <h3 class="big" data-i18n="p1t"></h3><p data-i18n="p1d"></p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        <div class="links"><a href="#" data-i18n="demo"></a><a href="https://github.com/DevSia" data-i18n="code"></a></div>
-      </article>
-      <article class="card" data-r>
-        <div class="shot"><div class="inner"><img src="images/project2.jpg" alt="" loading="lazy" onerror="this.remove()"></div></div>
-        <h3 data-i18n="p2t"></h3><p data-i18n="pd"></p>
-        <ul class="tags"><li>HTML</li><li>Tailwind</li><li>JavaScript</li></ul>
-        <div class="links"><a href="#" data-i18n="demo"></a><a href="https://github.com/DevSia" data-i18n="code"></a></div>
-      </article>
-      <article class="card" data-r>
-        <div class="shot"><div class="inner"><img src="images/project3.jpg" alt="" loading="lazy" onerror="this.remove()"></div></div>
-        <h3 data-i18n="p3t"></h3><p data-i18n="pd"></p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>Vue.js</li></ul>
-        <div class="links"><a href="#" data-i18n="demo"></a><a href="https://github.com/DevSia" data-i18n="code"></a></div>
-      </article>
-    </div>
+    <div class="grid" id="grid"></div>
   </section>
 
   <section id="about" class="section">
@@ -95,12 +76,7 @@
     <div class="contact">
       <div>
         <p data-r data-i18n="cl"></p>
-        <ul class="clinks">
-          <li data-r><span data-i18n="mail"></span><a href="mailto:devsia@example.com" dir="ltr">devsia@example.com</a></li>
-          <li data-r><span>GitHub</span><a href="https://github.com/DevSia" dir="ltr">github.com/DevSia</a></li>
-          <li data-r><span>Telegram</span><a href="https://t.me/DevSia" dir="ltr">@DevSia</a></li>
-          <li data-r><span>LinkedIn</span><a href="https://www.linkedin.com/in/DevSia" dir="ltr">in/DevSia</a></li>
-        </ul>
+        <ul class="clinks" id="clinks"></ul>
       </div>
       <form id="form" data-r novalidate>
         <input type="checkbox" name="botcheck" hidden>
@@ -115,6 +91,7 @@
 </main>
 
 <footer class="footer"><p data-i18n="foot"></p></footer>
+<script src="data/content.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

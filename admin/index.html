@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>پنل مدیریت</title>
+<style>
+@font-face{font-family:Dana;src:url("../fonts/dana/DanaFaNum-Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:Dana;src:url("../fonts/dana/DanaFaNum-Bold.woff2") format("woff2");font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#0b0f05;color:#eef3dc;font:15px/1.8 Dana,Tahoma,sans-serif}
+.wrap{max-width:62rem;margin:auto;padding:1rem}
+.top{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;align-items:center;padding:.8rem 0}
+.tabs{display:flex;gap:.4rem;margin-bottom:1rem;border-bottom:1px solid #2c3520}
+.tabs button{background:none;border:0;color:#9aa886;font:inherit;padding:.6rem 1rem;cursor:pointer;border-bottom:2px solid transparent}
+.tabs .on{color:#b4e22e;border-color:#b4e22e}
+.box{background:#141a0b;border:1px solid #2c3520;border-radius:.8rem;padding:1rem;margin-bottom:1rem;display:flex;gap:1rem}
+.fields{flex:1;display:grid;gap:.6rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.pimg{width:9rem;display:grid;gap:.5rem;align-content:start;text-align:center}
+.pimg img{width:100%;height:9rem;object-fit:cover;object-position:top;border-radius:.5rem;background:#222}
+.pimg span{height:9rem;display:grid;place-items:center;background:#1c2412;border-radius:.5rem;color:#7c8a66}
+.acts{display:grid;gap:.4rem;align-content:start}
+label{display:grid;gap:.15rem;font-size:.85rem;color:#9aa886}
+input:not([type=checkbox]),textarea{font:inherit;color:#eef3dc;background:#0b0f05;border:1px solid #2c3520;border-radius:.5rem;padding:.45rem .7rem;width:100%}
+input:focus,textarea:focus{outline:none;border-color:#b4e22e}
+.chk{display:flex;gap:.5rem;align-items:center}
+.btn{display:inline-block;font:inherit;color:#eef3dc;background:#1c2412;border:1px solid #3a4628;border-radius:.5rem;padding:.35rem .9rem;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{border-color:#b4e22e}.pri{background:#b4e22e;color:#0a0f02;border-color:#b4e22e;font-weight:700}
+.login{max-width:24rem;margin:15vh auto;flex-direction:column}
+#toast{position:fixed;bottom:1rem;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:#b4e22e;color:#0a0f02;padding:.5rem 1.2rem;border-radius:.6rem;opacity:0;transition:opacity .3s;pointer-events:none}
+#toast.show{opacity:1}#toast.bad{background:#ff6b6b;color:#fff}
+@media(max-width:640px){.box{flex-direction:column}.row{grid-template-columns:1fr}.pimg{width:100%}}
+</style>
+</head>
+<body><div class="wrap" id="app"></div><div id="toast"></div>
+<script>
+var $=function(s){return document.querySelector(s)},A=$("#app"),csrf="",C=null,tab="projects",dirty=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function api(act,body,form){var o={method:body?"POST":"GET",headers:{"X-CSRF":csrf}};if(body){if(form)o.body=body;else{o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body)}}
+ return fetch("api.php?action="+act,o).then(function(r){return r.json().catch(function(){return{error:"پاسخ نامعتبر از سرور (PHP فعال است؟)"}}).then(function(j){if(!r.ok||j.error)throw new Error(j.error||"خطا");return j})})}
+function toast(m,bad){var t=$("#toast");t.textContent=m;t.className="show"+(bad?" bad":"");clearTimeout(toast.h);toast.h=setTimeout(function(){t.className=""},3800)}
+function setP(path,v){var k=path.split("."),o=C;for(var i=0;i<k.length-1;i++)o=o[k[i]];o[k[k.length-1]]=v;dirty=true}
+function f(l,p,v,ta,ltr){return'<label>'+l+(ta?'<textarea rows="3" data-k="'+p+'">'+esc(v)+'</textarea>':'<input data-k="'+p+'" value="'+esc(v)+'"'+(ltr?' dir="ltr"':'')+'>')+'</label>'}
+function btns(n,i){return'<div class="acts"><button class="btn" data-a="up" data-v="'+n+':'+i+'">↑</button><button class="btn" data-a="down" data-v="'+n+':'+i+'">↓</button><button class="btn" data-a="del" data-v="'+n+':'+i+'">حذف</button></div>'}
+function view(){
+ var h='<div class="top"><b>پنل مدیریت سایت</b><span><a class="btn" href="../" target="_blank">مشاهده‌ی سایت</a> <button class="btn" data-a="out">خروج</button> <button class="btn pri" data-a="save">ذخیره‌ی تغییرات</button></span></div><div class="tabs">';
+ [["projects","پروژه‌ها"],["contacts","لینک‌های تماس"],["settings","تنظیمات"]].forEach(function(t){h+='<button class="'+(tab===t[0]?"on":"")+'" data-a="tab" data-v="'+t[0]+'">'+t[1]+'</button>'});
+ h+='</div>';
+ if(tab==="projects"){
+  C.projects.forEach(function(p,i){var b="projects."+i+".";
+   h+='<div class="box"><div class="pimg">'+(p.image?'<img src="../'+esc(p.image)+'" alt="">':'<span>بدون عکس</span>')+'<label class="btn">'+(p.image?"تغییر عکس":"افزودن عکس")+'<input type="file" accept="image/*" hidden data-up="'+i+'"></label></div><div class="fields"><div class="row">'+
+   f("عنوان (فارسی)",b+"title.fa",p.title.fa)+f("Title (English)",b+"title.en",p.title.en,0,1)+'</div><div class="row">'+
+   f("توضیح (فارسی)",b+"desc.fa",p.desc.fa,1)+f("Description (English)",b+"desc.en",p.desc.en,1,1)+'</div>'+
+   '<label>برچسب‌ها (با کاما جدا کنید)<input data-k="'+b+'tags" data-list="1" dir="ltr" value="'+esc((p.tags||[]).join(", "))+'"></label><div class="row">'+
+   f("لینک دمو",b+"demo",p.demo,0,1)+f("لینک کد",b+"code",p.code,0,1)+'</div><label class="chk"><input type="checkbox" data-k="'+b+'big"'+(p.big?" checked":"")+'> عنوان این پروژه درشت‌تر نمایش داده شود</label></div>'+btns("projects",i)+'</div>'});
+  h+='<button class="btn" data-a="add" data-v="projects">+ پروژه‌ی جدید</button>'}
+ if(tab==="contacts"){
+  C.contacts.forEach(function(c,i){var b="contacts."+i+".";
+   h+='<div class="box"><div class="fields"><div class="row">'+f("عنوان (فارسی)",b+"label.fa",c.label.fa)+f("Label (English)",b+"label.en",c.label.en,0,1)+'</div><div class="row">'+
+   f("متن نمایشی (مثلاً @DevSia)",b+"text",c.text,0,1)+f("لینک (با https:// یا mailto: شروع شود)",b+"url",c.url,0,1)+'</div></div>'+btns("contacts",i)+'</div>'});
+  h+='<button class="btn" data-a="add" data-v="contacts">+ لینک جدید</button>'}
+ if(tab==="settings"){
+  var S=C.settings;
+  h+='<div class="box"><div class="fields">'+f("ایمیل دریافت پیام‌ها","settings.email",S.email,0,1)+f("کلید Web3Forms (برای ارسال خودکار فرم)","settings.formKey",S.formKey,0,1)+
+  ["fa","en"].map(function(l){return'<label>رزومه‌ی '+(l==="fa"?"فارسی":"انگلیسی")+' (PDF) — <a href="../'+esc(S.resume[l])+'" target="_blank" style="color:#b4e22e">مشاهده‌ی فایل فعلی</a><input type="file" accept="application/pdf" data-cv="'+l+'"></label>'}).join("")+'</div></div>'}
+ A.innerHTML=h}
+function auth(setup){A.innerHTML='<div class="box login"><h2 style="margin:0">'+(setup?"ساخت رمز عبور":"ورود به پنل")+'</h2>'+(setup?'<p style="margin:0;color:#9aa886">برای اولین بار رمز عبور را تعیین کنید (حداقل ۸ کاراکتر).</p>':'')+'<input id="pw" type="password" placeholder="رمز عبور" autocomplete="'+(setup?"new-password":"current-password")+'"><button class="btn pri" id="go">'+(setup?"ساخت رمز":"ورود")+'</button></div>';
+ var go=function(){api(setup?"setup":"login",{password:$("#pw").value}).then(boot).catch(function(e){toast(e.message,1)})};$("#go").onclick=go;$("#pw").onkeydown=function(e){if(e.key==="Enter")go()}}
+function boot(){api("status").then(function(s){csrf=s.csrf;if(s.setup)return auth(1);if(!s.auth)return auth(0);
+ return api("get").then(function(r){C=r.content;C.settings=C.settings||{};C.settings.resume=C.settings.resume||{fa:"files/resume-fa.pdf",en:"files/resume-en.pdf"};C.projects=C.projects||[];C.contacts=C.contacts||[];dirty=false;view()})}).catch(function(e){toast(e.message,1)})}
+function save(){api("save",{content:C}).then(function(r){C=r.content;dirty=false;view();toast("ذخیره شد ✓")}).catch(function(e){toast(e.message,1)})}
+function shrink(f){return createImageBitmap(f).then(function(b){var w=Math.min(1200,b.width),h=Math.round(b.height*w/b.width);if(h>16000)return f;var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(b,0,0,w,h);
+ return new Promise(function(r){c.toBlob(r,"image/jpeg",.85)}).then(function(bl){return bl&&bl.size<f.size?bl:f})}).catch(function(){return f})}
+function up(f,kind,key){if(!f)return;toast("در حال آپلود…");var fd=new FormData();fd.append("kind",kind);
+ (kind==="image"?shrink(f):Promise.resolve(f)).then(function(bl){fd.append("file",bl);if(kind==="resume")fd.append("lang",key);return api("upload",fd,true)}).then(function(r){
+  if(kind==="image")C.projects[key].image=r.path;else C.settings.resume[key]=r.path;dirty=true;view();toast("آپلود شد. برای ثبت نهایی «ذخیره‌ی تغییرات» را بزنید.")}).catch(function(e){toast(e.message,1)})}
+A.addEventListener("input",function(e){var t=e.target,k=t.getAttribute("data-k");if(!k)return;var v=t.type==="checkbox"?t.checked:t.value;if(t.hasAttribute("data-list"))v=v.split(/[,،]/).map(function(x){return x.trim()}).filter(Boolean);setP(k,v)});
+A.addEventListener("change",function(e){var t=e.target;if(t.hasAttribute("data-up"))up(t.files[0],"image",+t.getAttribute("data-up"));if(t.hasAttribute("data-cv"))up(t.files[0],"resume",t.getAttribute("data-cv"))});
+A.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a"),v=b.getAttribute("data-v")||"",p=v.split(":"),L=C&&C[p[0]],i=+p[1];
+ if(a==="tab"){tab=v;view()}
+ else if(a==="add"){C[v].push(v==="projects"?{title:{fa:"",en:""},desc:{fa:"",en:""},tags:[],demo:"",code:"",image:"",big:false}:{label:{fa:"",en:""},text:"",url:""});dirty=true;view()}
+ else if(a==="del"){if(confirm("حذف شود؟")){L.splice(i,1);dirty=true;view()}}
+ else if(a==="up"||a==="down"){var j=a==="up"?i-1:i+1;if(j>=0&&j<L.length){var x=L[i];L[i]=L[j];L[j]=x;dirty=true;view()}}
+ else if(a==="save")save();
+ else if(a==="out")api("logout",{}).then(boot)});
+addEventListener("beforeunload",function(e){if(dirty){e.preventDefault();e.returnValue=""}});
+boot();
+</script></body></html>
